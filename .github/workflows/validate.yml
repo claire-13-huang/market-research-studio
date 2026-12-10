@@ -17,8 +17,6 @@ jobs:
           node --check report-visual.js
           node --check decision-upgrade.js
           node --check investment-matrix.js
-          node --check cloud-sync.js
-          node --check cloud-config.js
-      - name: Validate release and asset links
+      - name: Validate release and local-only entry
         run: |
-          node -e 'const fs=require("fs"); const html=fs.readFileSync("index.html","utf8"); const v=JSON.parse(fs.readFileSync("release.json","utf8")).version; if(!html.includes("cloud-sync.js?v="+v))process.exit(1); for(const file of ["app.js","styles.css","report-visual.js","cloud-config.js","cloud-sync.js","supabase/schema.sql"])if(!fs.existsSync(file))process.exit(1); console.log("Assets OK, release",v)'
+          node -e 'const fs=require("fs"); const html=fs.readFileSync("index.html","utf8"); const v=JSON.parse(fs.readFileSync("release.json","utf8")).version; if(!html.includes("app.js?v="+v))process.exit(1); for(const file of ["app.js","styles.css","report-visual.js","decision-upgrade.js","investment-matrix.js","assets/seed-data.js"])if(!fs.existsSync(file))process.exit(1); for(const retired of ["cloud-sync.js","team-access.js","member-directory.js","cloud-config.js","supabase-js"])if(html.includes(retired))throw new Error("Retired auth/cloud script still loaded: "+retired); if(!html.includes("免登录个人工作台"))throw new Error("Local-only notice missing"); console.log("Local-only assets OK, release",v)'
