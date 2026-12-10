@@ -1,5 +1,5 @@
 {
-  "version": "0.8.8",
-  "releasedAt": "2026-11-10",
-  "description": "Keep one permanent bookmark URL and automatically update all open app windows after safe local/cloud save"
+  "version": "0.9.0",
+  "releasedAt": "2026-12-10",
+  "description": "Remove login and team cloud sync; open directly in local browser mode"
 }
