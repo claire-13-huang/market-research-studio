@@ -35,3 +35,12 @@
 - 当前版本：`0.9.0`。
 - 首次 Excel 导入需要加载 SheetJS CDN；请保持网络可访问。
 - 打开网址后应直接显示「项目总览」，不应出现邮箱登录或团队审批遮罩。
+
+
+## 新增：Amazon US 市场调研工作台 V1.0（独立原型）
+
+在线体验：https://claire-13-huang.github.io/market-research-studio/research-v1/
+
+源码目录：[`research-v1/`](https://github.com/claire-13-huang/market-research-studio/tree/main/research-v1)
+
+V1.0 是独立静态原型，不覆盖现有 V0.9.0 工作台。支持产品信息、市场/竞品样本、关键词与 VOC、利润测算、综合决策、CSV/JSON 导入导出和 Markdown 报告。当前数据保存在浏览器 localStorage；没有接入 SellerSprite MCP 或公司云数据库。请勿把含敏感采购成本的数据发布到公开仓库。
